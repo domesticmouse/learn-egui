@@ -6,7 +6,7 @@ title: "0029. Bridged MCP Control Channel, Bearer Auth & Cropped Live GUI Snapsh
 subtitle: "Authenticating loopback GUI control commands with constant-time bearer token verification (`verify_bearer_token`), driving live `egui` camera focus and layer visibility via `LoopbackControlBridge`, and generating magic-verified cropped PNG region snapshots (`capture_cropped_region_png`)."
 card:
   num: "Lesson 0029"
-  mutants: "532 / 532 Caught"
+  mutants: "533 / 533 Caught"
   title: "Bridged MCP Control Channel & Live GUI Snapshots"
   summary: "Authenticate loopback control requests in constant time (`verify_bearer_token`), drive live `egui` viewport focus and layer state via `LoopbackControlBridge`, and capture cropped PNG region snapshots (`PNG_MAGIC_HEADER`)."
   egui_skill: "Live Loopback Control Bridge Telemetry & Cropped Region Snapshot Triggers"
@@ -701,7 +701,7 @@ success: Your loopback bridge now authenticates bearer tokens in constant time a
 :::verify id="verify-0029" title="Lab 3: Bearer Token Auth, Loopback Control Bridge & Cropped PNG Mutation Gate (`0029`)" badge="cargo test --workspace + cargo mutants" tier="Tier 5 + Tier 6 (Security & Multimodal Snapshot Gate)" caught="533 / 533 (100%)" missed="0 Missed"
 Run the workspace test suite (including `bridged_control_channel_bearer_auth_and_cropped_png_snapshots_work`) and mutate all bearer-auth, loopback bridge, and cropped PNG snapshot functions:
 
-```bash caption="Run bearer auth, loopback bridge, and cropped PNG mutation gate on 0028"
+```bash caption="Run bearer auth, loopback bridge, and cropped PNG mutation gate on 0029"
 cargo test --manifest-path ./apps/0029-bridged-mcp-control-channel-and-live-gui-snapshots/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0029-bridged-mcp-control-channel-and-live-gui-snapshots/Cargo.toml --workspace --in-place -F "verify_bearer_token|capture_cropped_region_png|LoopbackControlBridge::dispatch|focus_u1_via_bridge|capture_u1_cropped_png"
 ```

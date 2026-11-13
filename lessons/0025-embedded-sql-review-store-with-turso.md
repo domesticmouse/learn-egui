@@ -863,7 +863,7 @@ success: Cleanly verified! Every DDL migration and DML query is parsed into a `t
 :::verify id="verify-0025" title="Lab 3: Async `#[tokio::test]` SQL Migrations, Foreign Keys & Mutation Gate (`0025`)" badge="cargo test --workspace + tokio::test + cargo mutants" tier="Tier 2 (Async SQL & Mutation Coverage)" caught="425 / 425 (100%)" missed="0 Missed"
 Run the workspace test suite (including the async `#[tokio::test]` `turso_sql_review_store_migrations_foreign_keys_and_queries_work` test) and mutate all SQL parser, store, and UI sync methods:
 
-```bash caption="Run async Turso SQL tests and cargo-mutants on 0024"
+```bash caption="Run async Turso SQL tests and cargo-mutants on 0025"
 cargo test --manifest-path ./apps/0025-embedded-sql-review-store-with-turso/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0025-embedded-sql-review-store-with-turso/Cargo.toml --workspace --in-place -F "validate_turso_sql|SqlReviewRecord|TursoReviewStore|export_sql_review_store|sync_pins_to_sql_store"
 ```

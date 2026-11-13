@@ -897,7 +897,7 @@ pub fn parse_sexpr_str(input: &amp;str) -&gt; Result&lt;SexprNode, SexprParseErr
   </div>
   <p>Run the 3-crate workspace test suite (<code>kicad-sexpr</code>, <code>pcb-doc</code>, and <code>pcb-reviewer</code>) and mutate all <code>kicad-sexpr</code> combinators, AST metrics, and <code>egui::CollapsingHeader</code> UI handlers:</p>
 <figure>
-  <figcaption>Run workspace tests and cargo-mutants on 0022 kicad-sexpr and pcb-reviewer</figcaption>
+  <figcaption>Run workspace tests and cargo-mutants on 0023 kicad-sexpr and pcb-reviewer</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0023-sexpr-tokenizer-and-ast-with-nom/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0023-sexpr-tokenizer-and-ast-with-nom/Cargo.toml --workspace --in-place -F "validate_l0_standalone_manifest|SexprNode|is_symbol_char|parse_quoted_str|parse_symbol_str|parse_list_node|parse_node|parse_sexpr_str|parse_active_sexpr|ast_status_badge"</code></pre>
 </figure>

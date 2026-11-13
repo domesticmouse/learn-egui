@@ -23,11 +23,11 @@ Treat the repository root (`.`) as the teaching workspace. All course paths belo
 - `learning-records/*.md`: A directory of learning records capturing what the user has learned. These are loosely equivalent to architectural decision records (ADRs) — they capture non-obvious lessons, prior knowledge, and key insights that drive future sessions and calculate the zone of proximal development. Titled `0001-<dash-case-name>.md`, incrementing sequentially. Use the format in [LEARNING-RECORD-FORMAT.md](./references/LEARNING-RECORD-FORMAT.md).
 - `lessons/*.md`: A directory of Markdown lesson sources (compiled to `lessons/*.html` by `build.py`). A **lesson** is a single, self-contained tutorial unit that teaches one tightly-scoped `egui` capability paired just-in-time with one Rust concept and one `cargo test` + `cargo mutants` verification gate tied to the mission. This is the primary unit of teaching in this workspace.
 - `index.md`: The Markdown course landing page (compiled to `index.html` by `build.py`) for GitHub Pages hosting, auto-rendering lesson cards via `{{widget:lesson-cards}}` and reference sheet links via `{{widget:reference-cards}}`.
-- `build.py`: The Markdown-to-HTML static site builder (`markdown-it-py` + `pyyaml`). Only `.md` source files are tracked in Git (`index.html`, `lessons/*.html`, and `reference/*.html` are gitignored and generated locally via `.venv/bin/python build.py --check` or in CI via `.github/workflows/pages.yml`).
+- `build.py`: The Markdown-to-HTML static site builder (`markdown-it-py` + `pyyaml`). Both `.md` source files and compiled `.html` pages (`index.html`, `lessons/*.html`, and `reference/*.html`) are tracked in Git and kept in sync via `python3 build.py --check` (and built into `_site/` in CI via `python3 build.py --out _site --check`).
 - `apps/<NNNN-lesson-slug>/`: A series of runnable Rust / Cargo crate directories where each directory represents the exact state of the Schematic & PCB Design Reviewer application after completing the corresponding lesson (`lessons/<NNNN-lesson-slug>.md`).
 - `assets/*`: Reusable **components** shared across lessons (`style.css`, `course.js`, quiz/exercise widgets, interactive 2D CAD & immediate-mode simulators). See [Assets](#assets).
 - `README.md`: Repository overview linking to the live GitHub Pages site, published lessons, reference sheets, `./LICENSE.txt`, and the disclaimer `This is not an official Google product.`
-- `NOTES.md`: A scratchpad for recording user preferences, the 6-act curriculum roadmap (`0001`–`0026`), and working notes.
+- `NOTES.md`: A scratchpad for recording user preferences, the 7-act curriculum roadmap (`0001`–`0030`), and working notes.
 
 ## Philosophy
 
@@ -86,7 +86,7 @@ Back every lesson with a real, runnable Cargo crate under `./apps/<NNNN-lesson-s
 
 1. **Tooling Stack (`cargo` + `cargo-mutants` + `egui_kittest` + `uv` for `build.py`):**
    - Use `.venv/bin/python build.py --check` (created via `uv venv --clear --python 3.14 .venv` and `uv pip install markdown-it-py pyyaml`) to compile and validate all Markdown lessons and reference sheets.
-   - Start at `./apps/0001-project-setup-and-eframe-boot/` and progressively grow the Schematic & PCB Design Reviewer across lessons (`0001`–`0026`).
+   - Start at `./apps/0001-project-setup-and-eframe-boot/` and progressively grow the Schematic & PCB Design Reviewer across lessons (`0001`–`0030`).
 2. **Sandboxed Offline Cargo Setup (`CARGO_HOME` & `TMPDIR` in Brain Scratch):**
    - On macOS, `/tmp` is a symlink to `/private/tmp` and `~/.cargo` lies outside the workspace, so `std::fs::canonicalize` inside `cargo` and `cargo-mutants` fails with `Operation not permitted` in Standard Sandbox Mode (`BypassSandbox: false`).
    - Seed the Cargo registry once into `<appDataDir>/brain/<conversation-id>/scratch/cargo-home/registry` (`cp -cR ~/.cargo/registry <scratch>/cargo-home/registry`) and pass `CARGO_HOME=<scratch>/cargo-home TMPDIR=<scratch>/tmp` on every `cargo test` and `cargo mutants` command so all builds and mutation runs execute 100% inside Standard Sandbox Mode (`BypassSandbox: false`).

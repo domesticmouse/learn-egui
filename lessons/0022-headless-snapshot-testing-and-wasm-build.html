@@ -478,7 +478,7 @@ impl QualityScorecard {
   </div>
   <p>Run the full workspace test suite (including <code>snapshot_digest_gpu_lock_and_quality_scorecard_preserve_invariants</code>) and mutate the snapshot digest, layer mask, <code>gpu_lock</code>, and scorecard functions:</p>
 <figure>
-  <figcaption>Run snapshot digest tests and cargo-mutants on 0021</figcaption>
+  <figcaption>Run snapshot digest tests and cargo-mutants on 0022</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0022-headless-snapshot-testing-and-wasm-build/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0022-headless-snapshot-testing-and-wasm-build/Cargo.toml --workspace --in-place -F "gpu_lock|runtime_target_label|FrameSnapshotDigest|compute_snapshot_digest|QualityScorecard|visible_layer_mask|capture_frame_digest"</code></pre>
 </figure>

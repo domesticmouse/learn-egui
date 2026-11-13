@@ -851,7 +851,7 @@ success: Cleanly parsed! Your `L0` `kicad-sexpr` crate tokenizes and parses nest
 :::verify id="verify-0023" title="Lab 3: `L0` Standalone Layer Gate, `nom` Property Fuzzing & Mutation Gate (`0023`)" badge="cargo test --workspace + proptest + cargo mutants" tier="Tier 1 (L0 Gate) + Tier 2 (proptest & Mutants)" caught="342 / 342 (100%)" missed="0 Missed"
 Run the 3-crate workspace test suite (`kicad-sexpr`, `pcb-doc`, and `pcb-reviewer`) and mutate all `kicad-sexpr` combinators, AST metrics, and `egui::CollapsingHeader` UI handlers:
 
-```bash caption="Run workspace tests and cargo-mutants on 0022 kicad-sexpr and pcb-reviewer"
+```bash caption="Run workspace tests and cargo-mutants on 0023 kicad-sexpr and pcb-reviewer"
 cargo test --manifest-path ./apps/0023-sexpr-tokenizer-and-ast-with-nom/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0023-sexpr-tokenizer-and-ast-with-nom/Cargo.toml --workspace --in-place -F "validate_l0_standalone_manifest|SexprNode|is_symbol_char|parse_quoted_str|parse_symbol_str|parse_list_node|parse_node|parse_sexpr_str|parse_active_sexpr|ast_status_badge"
 ```

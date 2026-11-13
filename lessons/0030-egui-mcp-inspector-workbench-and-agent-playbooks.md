@@ -6,7 +6,7 @@ title: "0030. Embedded `egui` MCP Inspector Workbench, Agent Playbooks & Act VII
 subtitle: "Embedding an offline MCP Inspector Workbench (`McpInspectorWorkbench`) inside the `egui` desktop app to switch between `HeadlessDuplex` and `BridgedLoopback` transports, log JSON-RPC 2.0 frames (`RpcFrameRecord`), execute 4-step Agent Review Playbooks, and seal the 30-lesson course scorecard."
 card:
   num: "Lesson 0030"
-  mutants: "548 / 548 Caught"
+  mutants: "539 / 539 Caught"
   title: "egui MCP Inspector Workbench & Agent Playbooks"
   summary: "Toggle between `HeadlessDuplex` and `BridgedLoopback` transports in `egui`, audit `RpcFrameRecord` JSON-RPC 2.0 logs, execute the 4-step Power Integrity Agent Playbook, and verify the complete 30-lesson course scorecard."
   egui_skill: "Embedded MCP Inspector Workbench, Transport Switcher & Agent Playbook Runner"

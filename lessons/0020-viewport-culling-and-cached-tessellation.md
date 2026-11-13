@@ -329,6 +329,10 @@ impl PcbReviewerApp {
             }
         }
     }
+
+    // Inside `paint_board(&self, painter: &egui::Painter, canvas_rect: Rect)`:
+    // if self.view.enable_viewport_culling && !seg.bounds_mm().intersects(self.view.pcb_scene_rect) { continue; }
+    // if self.view.enable_viewport_culling && !pad.bounds_mm().intersects(self.view.pcb_scene_rect) { continue; }
 }
 
 // Inside `view_state_selection_focus_measurement_undo_coalescing_and_session_io_work` (`src/main.rs`):
@@ -390,7 +394,7 @@ success: Locked in! Off-screen pads and traces are culled via `Rect::intersects`
 :::verify id="verify-0020" title="Lab 3: Spatial Culling `proptest`, Budget Gate & Mutation Coverage (`0020`)" badge="cargo test --workspace + proptest + cargo mutants" tier="Tier 2 (proptest) + Tier 7 (PerfBudget)" caught="255 / 255 (100%)" missed="0 Missed"
 Run the workspace test suite (including `prop_spatial_culling_matches_reference_and_preserves_counts`) and mutate the spatial culling, statistics, and budget functions:
 
-```bash caption="Run spatial-culling proptest and cargo-mutants on 0019"
+```bash caption="Run spatial-culling proptest and cargo-mutants on 0020"
 cargo test --manifest-path ./apps/0020-viewport-culling-and-cached-tessellation/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0020-viewport-culling-and-cached-tessellation/Cargo.toml --workspace --in-place -F "TraceSegment::bounds_mm|ViewportCullStats|culled_pads_in_rect|culled_traces_in_rect|cull_stats_for_rect|check_cull_budget|active_cull_stats"
 ```

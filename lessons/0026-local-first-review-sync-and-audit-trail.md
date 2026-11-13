@@ -805,7 +805,7 @@ success: Act VI complete! Your embedded SQL Review Store executes all-or-nothing
 :::verify id="verify-0026" title="Lab 3: Atomic Transaction Rollback, Audit Hash-Chain & Replica Sync Mutation Gate (`0026`)" badge="cargo test --workspace + tokio::test + cargo mutants" tier="Tier 2 + Tier 4 + Tier 7 (Full Act VI Gate)" caught="476 / 476 (100%)" missed="0 Missed"
 Run the complete workspace test suite (including `turso_transactions_audit_chain_and_replica_sync_preserve_invariants`) and mutate all transaction, audit-chain, and replica-sync methods:
 
-```bash caption="Run atomic SQL transaction, audit chain, and replica sync mutation gate on 0025"
+```bash caption="Run atomic SQL transaction, audit chain, and replica sync mutation gate on 0026"
 cargo test --manifest-path ./apps/0026-local-first-review-sync-and-audit-trail/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0026-local-first-review-sync-and-audit-trail/Cargo.toml --workspace --in-place -F "compute_audit_entry_hash|verify_audit_chain|execute_atomic_signoff_batch|sync_with_remote_replica|replica_status_badge|commit_verified_signoff_batch|trigger_replica_sync"
 ```

@@ -967,7 +967,7 @@ success: Spot on! Every KiCad `(footprint ...)`, `(pad ...)`, and `(segment ...)
 :::verify id="verify-0024" title="Lab 3: KiCad AST Lowering, Tier 4 Corpus Oracle Ratchets & Mutation Gate (`0024`)" badge="cargo test --workspace + corpus oracle + cargo mutants" tier="Tier 2 + Tier 4 (Pinned Corpus Oracles)" caught="385 / 385 (100%)" missed="0 Missed"
 Run the workspace test suite (including `kicad_pcb_lowering_roundtrip_and_corpus_oracle_ratchets_work`) and mutate all KiCad lowering helpers, round-trip formatters, and corpus ratchet methods:
 
-```bash caption="Run Tier 4 corpus oracle tests and cargo-mutants on 0023"
+```bash caption="Run Tier 4 corpus oracle tests and cargo-mutants on 0024"
 cargo test --manifest-path ./apps/0024-parsing-kicad-pcb-and-sch-into-domain-model/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0024-parsing-kicad-pcb-and-sch-into-domain-model/Cargo.toml --workspace --in-place -F "kicad_name|from_kicad_name|parse_child_f32_pair|parse_child_text|parse_child_u32|lower_footprint_node|lower_pad_node|lower_segment_node|from_kicad_pcb_sexpr|to_kicad_pcb_sexpr|CorpusOracleReport|run_pinned_kicad_corpus|import_kicad_sexpr_board|export_kicad_sexpr_board"
 ```

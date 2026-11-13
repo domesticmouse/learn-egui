@@ -691,7 +691,7 @@ if slider_resp.<input id="ex0018-blank-3" class="code-challenge-input" style="wi
   </div>
   <p>Run the full workspace test suite (including <code>prop_coalesced_drag_restores_exact_initial_state_in_single_undo</code>) and the mutation suite for <code>BoardHistory</code> and the <code>pcb-reviewer</code> undo/redo controls:</p>
 <figure>
-  <figcaption>Run proptest and cargo-mutants on 0017 Undo/Redo &amp; Coalescing</figcaption>
+  <figcaption>Run proptest and cargo-mutants on 0018 Undo/Redo &amp; Coalescing</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0018-undo-redo-history-and-slider-coalescing/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0018-undo-redo-history-and-slider-coalescing/Cargo.toml --workspace --in-place -F "BoardHistory|move_review_pin_x|apply_pin_status_edit|add_review_pin_edit|drag_review_pin_x|commit_drag_gesture|undo_board_edit|redo_board_edit|handle_hotkeys|render_session_panel|render_active_pin_callout"</code></pre>
 </figure>

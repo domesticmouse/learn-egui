@@ -332,6 +332,10 @@ impl BoardModel {
             }
         }
     }
+
+    // Inside `paint_board(&amp;self, painter: &amp;egui::Painter, canvas_rect: Rect)`:
+    // if self.view.enable_viewport_culling &amp;&amp; !seg.bounds_mm().intersects(self.view.pcb_scene_rect) { continue; }
+    // if self.view.enable_viewport_culling &amp;&amp; !pad.bounds_mm().intersects(self.view.pcb_scene_rect) { continue; }
 }
 
 // Inside `view_state_selection_focus_measurement_undo_coalescing_and_session_io_work` (`src/main.rs`):
@@ -438,7 +442,7 @@ pub fn check_cull_budget(measured_us: u64, target_max_us: u64) -&gt; Result&lt;u
   </div>
   <p>Run the workspace test suite (including <code>prop_spatial_culling_matches_reference_and_preserves_counts</code>) and mutate the spatial culling, statistics, and budget functions:</p>
 <figure>
-  <figcaption>Run spatial-culling proptest and cargo-mutants on 0019</figcaption>
+  <figcaption>Run spatial-culling proptest and cargo-mutants on 0020</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0020-viewport-culling-and-cached-tessellation/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0020-viewport-culling-and-cached-tessellation/Cargo.toml --workspace --in-place -F "TraceSegment::bounds_mm|ViewportCullStats|culled_pads_in_rect|culled_traces_in_rect|cull_stats_for_rect|check_cull_budget|active_cull_stats"</code></pre>
 </figure>

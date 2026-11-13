@@ -819,7 +819,7 @@ pub fn run_custom_drc(
   </div>
   <p>Run the workspace test suite (including <code>llm_spatial_topology_and_custom_drc_queries_preserve_invariants</code>) and mutate all spatial query, topology, and schema helper methods:</p>
 <figure>
-  <figcaption>Run spatial query, net topology, and JSON Schema mutation gate on 0026</figcaption>
+  <figcaption>Run spatial query, net topology, and JSON Schema mutation gate on 0027</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0027-llm-native-spatial-and-electrical-queries/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0027-llm-native-spatial-and-electrical-queries/Cargo.toml --workspace --in-place -F "spatial_query_json_schema|query_spatial_neighborhood|query_net_topology|run_custom_drc|SpatialNeighborhoodReport|NetTopologyReport|CustomDrcReport|run_u1_spatial_query|run_vcc_net_query|run_board_custom_drc"</code></pre>
 </figure>

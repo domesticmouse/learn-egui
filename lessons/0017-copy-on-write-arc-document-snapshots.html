@@ -565,7 +565,7 @@ pub fn transition_pin_status(&amp;mut self, id: PinId, next: ReviewStatus) -&gt;
   </div>
   <p>Run the workspace tests (including <code>prop_cow_pin_mutation_preserves_baseline_snapshot_and_shares_untouched_arcs</code>) and the mutation suite for the new CoW methods:</p>
 <figure>
-  <figcaption>Run proptest and cargo-mutants on 0016 Copy-on-Write functions</figcaption>
+  <figcaption>Run proptest and cargo-mutants on 0017 Copy-on-Write functions</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0017-copy-on-write-arc-document-snapshots/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0017-copy-on-write-arc-document-snapshots/Cargo.toml --workspace --in-place -F "shared_arc_buffers|push_smd_pad|clear_review_pins|take_baseline_snapshot|restore_baseline_snapshot|shared_buffers_with_baseline|render_session_panel"</code></pre>
 </figure>

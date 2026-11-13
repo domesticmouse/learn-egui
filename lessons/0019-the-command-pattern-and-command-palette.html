@@ -810,7 +810,7 @@ pub fn execute_command(
   </div>
   <p>Run the workspace test suite (including <code>command_registry_dispatch_and_panic_hunt_fuzzer_preserve_invariants</code>) and mutate all <code>CommandSpec</code> precondition guards, parameter validators, and palette UI handlers:</p>
 <figure>
-  <figcaption>Run panic_hunt and cargo-mutants on 0018 CommandSpec engine</figcaption>
+  <figcaption>Run panic_hunt and cargo-mutants on 0019 CommandSpec engine</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0019-the-command-pattern-and-command-palette/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0019-the-command-pattern-and-command-palette/Cargo.toml --workspace --in-place -F "always_enabled|has_review_pins|can_undo_history|run_add_pin|run_clear_pins|run_history_undo|run_session_inspect|find_command_spec|filter_command_specs|execute_command|toggle_command_palette|dispatch_ui_command|render_command_palette_window"</code></pre>
 </figure>

@@ -6,7 +6,7 @@ title: "0028. Headless MCP Server (`rmcp`) & In-Memory Duplex Mock Client"
 subtitle: "Implementing `PcbMcpServer` with the official Model Context Protocol Rust SDK (`rmcp` `#[tool_router]`, `#[tool]`, `#[tool_handler]`), serving `kicad://` resources and review prompts, and testing full client↔server round-trips over `tokio::io::duplex`."
 card:
   num: "Lesson 0028"
-  mutants: "562 / 562 Caught"
+  mutants: "507 / 507 Caught"
   title: "Headless MCP Server (`rmcp`) & Duplex Mock Client"
   summary: "Build `PcbMcpServer` (`#[tool_router]`, `#[tool_handler]`), expose `kicad://board/summary` & `kicad://bom` resources and `review_power_integrity` prompts, and verify round-trips over `tokio::io::duplex`."
   egui_skill: "Live Headless MCP Server Status & Resource/Tool Preview Panel"
@@ -21,8 +21,8 @@ With `schemars::JsonSchema` parameter structs in place, we can expose our PCB Re
 ```mermaid
 flowchart LR
     Client["MockMcpClient<br/>ClientHandler.serve(client_io)"] <-->|"tokio::io::duplex(4096)<br/>JSON-RPC 2.0"| Server["PcbMcpServer<br/>#[tool_router] + #[tool_handler]"]
-    Server --> Tools["MCP Tools (4)<br/>pcb_query_spatial / pcb_add_review_pin"]
-    Server --> Res["MCP Resources (3)<br/>kicad://board/summary & kicad://bom"]
+    Server --> Tools["MCP Tools (3)<br/>pcb_query_spatial / pcb_add_review_pin"]
+    Server --> Res["MCP Resources (2)<br/>kicad://board/summary & kicad://bom"]
     Server --> Prompts["MCP Prompts (2)<br/>review_power_integrity"]
     style Server fill:#14231c,stroke:#3dd68c,color:#e6edf3
     style Client fill:#141a21,stroke:#3b8eea,color:#e6edf3
@@ -662,13 +662,13 @@ success: `PcbMcpServer` now serves tools, `kicad://` resources, and review promp
 :::verify id="verify-0028" title="Lab 3: Headless `rmcp` Server & `tokio::io::duplex` Client Mutation Gate (`0028`)" badge="cargo test --workspace + tokio::test + cargo mutants" tier="Tier 2 + Tier 6 (MCP Duplex Integration Gate)" caught="507 / 507 (100%)" missed="0 Missed"
 Run the workspace test suite (including `rmcp_headless_server_duplex_client_resources_and_prompts_work`) and mutate all `PcbMcpServer` tool, resource, and prompt handlers:
 
-```bash caption="Run headless rmcp server and duplex mock client mutation gate on 0027"
+```bash caption="Run headless rmcp server and duplex mock client mutation gate on 0028"
 cargo test --manifest-path ./apps/0028-headless-mcp-server-rmcp-and-mock-client/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0028-headless-mcp-server-rmcp-and-mock-client/Cargo.toml --workspace --in-place -F "read_kicad_resource|build_review_prompt|run_duplex_mcp_roundtrip|inspect_mcp_board_summary|run_mcp_power_prompt"
 ```
 
 - [ ] `cargo test --manifest-path ./apps/0028-headless-mcp-server-rmcp-and-mock-client/Cargo.toml --workspace` passes all **29 tests** (**3** in `kicad-sexpr`, **20** in `pcb-doc`, and **6** in `pcb-reviewer`).
-- [ ] `rmcp_headless_server_duplex_client_resources_and_prompts_work` (`#[tokio::test]`) connects `MockMcpClient` to `PcbMcpServer` over `tokio::io::duplex(4096)`, verifies `list_all_tools()`, executes `call_tool` on all 4 registered tools, and tests `read_kicad_resource` and `build_review_prompt`.
+- [ ] `rmcp_headless_server_duplex_client_resources_and_prompts_work` (`#[tokio::test]`) connects `MockMcpClient` to `PcbMcpServer` over `tokio::io::duplex(4096)`, verifies `list_all_tools()`, executes `call_tool` on all 3 registered tools, and tests `read_kicad_resource` and `build_review_prompt`.
 - [ ] `cargo mutants` catches **100% of viable `PcbMcpServer` and UI bridge mutants** (`0 missed`).
 :::
 

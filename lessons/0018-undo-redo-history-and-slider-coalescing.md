@@ -652,7 +652,7 @@ success: Excellent! Continuous 60-FPS slider drags coalesce into a single undo e
 :::verify id="verify-0018" title="Lab 3: Undo/Redo Coalescing `proptest` & Mutation Gate (`0018`)" badge="cargo test --workspace + proptest + cargo mutants" tier="Tier 2 (proptest) + Tier 3" caught="217 / 217 (100%)" missed="0 Missed"
 Run the full workspace test suite (including `prop_coalesced_drag_restores_exact_initial_state_in_single_undo`) and the mutation suite for `BoardHistory` and the `pcb-reviewer` undo/redo controls:
 
-```bash caption="Run proptest and cargo-mutants on 0017 Undo/Redo & Coalescing"
+```bash caption="Run proptest and cargo-mutants on 0018 Undo/Redo & Coalescing"
 cargo test --manifest-path ./apps/0018-undo-redo-history-and-slider-coalescing/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0018-undo-redo-history-and-slider-coalescing/Cargo.toml --workspace --in-place -F "BoardHistory|move_review_pin_x|apply_pin_status_edit|add_review_pin_edit|drag_review_pin_x|commit_drag_gesture|undo_board_edit|redo_board_edit|handle_hotkeys|render_session_panel|render_active_pin_callout"
 ```

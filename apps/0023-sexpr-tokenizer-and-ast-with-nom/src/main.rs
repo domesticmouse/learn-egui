@@ -1027,6 +1027,11 @@ impl PcbReviewerApp {
         );
 
         for seg in &self.visible_traces_in_z_order() {
+            if self.view.enable_viewport_culling
+                && !seg.bounds_mm().intersects(self.view.pcb_scene_rect)
+            {
+                continue;
+            }
             let p0 = self.view.viewport.world_to_screen(seg.start);
             let p1 = self.view.viewport.world_to_screen(seg.end);
             let is_highlighted = active.is_some() && seg.net == active;
@@ -1044,6 +1049,9 @@ impl PcbReviewerApp {
                 continue;
             }
             let bounds = pad.bounds_mm();
+            if self.view.enable_viewport_culling && !bounds.intersects(self.view.pcb_scene_rect) {
+                continue;
+            }
             let screen_rect = Rect::from_min_max(
                 self.view.viewport.world_to_screen(bounds.min),
                 self.view.viewport.world_to_screen(bounds.max),

@@ -739,7 +739,7 @@ pub fn capture_cropped_region_png(
   </div>
   <p>Run the workspace test suite (including <code>bridged_control_channel_bearer_auth_and_cropped_png_snapshots_work</code>) and mutate all bearer-auth, loopback bridge, and cropped PNG snapshot functions:</p>
 <figure>
-  <figcaption>Run bearer auth, loopback bridge, and cropped PNG mutation gate on 0028</figcaption>
+  <figcaption>Run bearer auth, loopback bridge, and cropped PNG mutation gate on 0029</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0029-bridged-mcp-control-channel-and-live-gui-snapshots/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0029-bridged-mcp-control-channel-and-live-gui-snapshots/Cargo.toml --workspace --in-place -F "verify_bearer_token|capture_cropped_region_png|LoopbackControlBridge::dispatch|focus_u1_via_bridge|capture_u1_cropped_png"</code></pre>
 </figure>

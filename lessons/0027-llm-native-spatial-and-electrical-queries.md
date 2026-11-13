@@ -784,7 +784,7 @@ success: Your `pcb-doc` engine now executes deterministic spatial neighborhood, 
 :::verify id="verify-0027" title="Lab 3: Spatial Query, Net Topology & JSON Schema Mutation Gate (`0027`)" badge="cargo test --workspace + proptest + cargo mutants" tier="Tier 2 + Tier 5 (Schema & Spatial Query Gate)" caught="497 / 497 (100%)" missed="0 Missed"
 Run the workspace test suite (including `llm_spatial_topology_and_custom_drc_queries_preserve_invariants`) and mutate all spatial query, topology, and schema helper methods:
 
-```bash caption="Run spatial query, net topology, and JSON Schema mutation gate on 0026"
+```bash caption="Run spatial query, net topology, and JSON Schema mutation gate on 0027"
 cargo test --manifest-path ./apps/0027-llm-native-spatial-and-electrical-queries/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0027-llm-native-spatial-and-electrical-queries/Cargo.toml --workspace --in-place -F "spatial_query_json_schema|query_spatial_neighborhood|query_net_topology|run_custom_drc|SpatialNeighborhoodReport|NetTopologyReport|CustomDrcReport|run_u1_spatial_query|run_vcc_net_query|run_board_custom_drc"
 ```

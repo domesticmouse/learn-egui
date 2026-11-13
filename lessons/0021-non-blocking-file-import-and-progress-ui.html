@@ -534,7 +534,7 @@ if let ImportJobState::Running { fraction, phase } = &amp;self.import_state {
   </div>
   <p>Run the workspace test suite and mutate the background import worker, progress fraction math, non-blocking <code>try_recv()</code> polling, and <code>Panel::right</code> controls:</p>
 <figure>
-  <figcaption>Run workspace tests and cargo-mutants on 0020 async import functions</figcaption>
+  <figcaption>Run workspace tests and cargo-mutants on 0021 async import functions</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0021-non-blocking-file-import-and-progress-ui/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0021-non-blocking-file-import-and-progress-ui/Cargo.toml --workspace --in-place -F "progress_fraction|ImportJobState|apply_import_message|spawn_background_session_import|start_async_import|cancel_async_import|poll_async_import"</code></pre>
 </figure>

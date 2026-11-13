@@ -528,7 +528,7 @@ success: Spot on! `Arc::make_mut` clones `review_pins` only when `strong_count >
 :::verify id="verify-0017" title="Lab 3: Copy-on-Write `proptest` & Mutation Gate (`0017`)" badge="cargo test --workspace + proptest + cargo mutants" tier="Tier 2 (proptest) + Tier 3" caught="169 / 169 (100%)" missed="0 Missed"
 Run the workspace tests (including `prop_cow_pin_mutation_preserves_baseline_snapshot_and_shares_untouched_arcs`) and the mutation suite for the new CoW methods:
 
-```bash caption="Run proptest and cargo-mutants on 0016 Copy-on-Write functions"
+```bash caption="Run proptest and cargo-mutants on 0017 Copy-on-Write functions"
 cargo test --manifest-path ./apps/0017-copy-on-write-arc-document-snapshots/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0017-copy-on-write-arc-document-snapshots/Cargo.toml --workspace --in-place -F "shared_arc_buffers|push_smd_pad|clear_review_pins|take_baseline_snapshot|restore_baseline_snapshot|shared_buffers_with_baseline|render_session_panel"
 ```

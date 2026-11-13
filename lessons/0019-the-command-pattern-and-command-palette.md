@@ -774,7 +774,7 @@ success: Awesome! Every command is looked up in `COMMAND_SPECS`, checked against
 :::verify id="verify-0019" title="Lab 3: Command Registry Parity, `panic_hunt` Fuzzer & Mutation Gate (`0019`)" badge="cargo test --workspace + panic_hunt + cargo mutants" tier="Tier 5 (panic_hunt) + Tier 6" caught="238 / 238 (100%)" missed="0 Missed"
 Run the workspace test suite (including `command_registry_dispatch_and_panic_hunt_fuzzer_preserve_invariants`) and mutate all `CommandSpec` precondition guards, parameter validators, and palette UI handlers:
 
-```bash caption="Run panic_hunt and cargo-mutants on 0018 CommandSpec engine"
+```bash caption="Run panic_hunt and cargo-mutants on 0019 CommandSpec engine"
 cargo test --manifest-path ./apps/0019-the-command-pattern-and-command-palette/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0019-the-command-pattern-and-command-palette/Cargo.toml --workspace --in-place -F "always_enabled|has_review_pins|can_undo_history|run_add_pin|run_clear_pins|run_history_undo|run_session_inspect|find_command_spec|filter_command_specs|execute_command|toggle_command_palette|dispatch_ui_command|render_command_palette_window"
 ```

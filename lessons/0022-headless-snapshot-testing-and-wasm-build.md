@@ -438,7 +438,7 @@ success: Spot on! Every GPU/snapshot test is serialized via `gpu_lock()`, visual
 :::verify id="verify-0022" title="Lab 3: Snapshot Digest (`gpu_lock`), Scorecard & Mutation Gate (`0022`)" badge="cargo test --workspace + gpu_lock + cargo mutants" tier="Tier 1 (wasm32) + Tier 3/6 (gpu_lock) + Tier 7 (Scorecard)" caught="304 / 304 (100%)" missed="0 Missed"
 Run the full workspace test suite (including `snapshot_digest_gpu_lock_and_quality_scorecard_preserve_invariants`) and mutate the snapshot digest, layer mask, `gpu_lock`, and scorecard functions:
 
-```bash caption="Run snapshot digest tests and cargo-mutants on 0021"
+```bash caption="Run snapshot digest tests and cargo-mutants on 0022"
 cargo test --manifest-path ./apps/0022-headless-snapshot-testing-and-wasm-build/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0022-headless-snapshot-testing-and-wasm-build/Cargo.toml --workspace --in-place -F "gpu_lock|runtime_target_label|FrameSnapshotDigest|compute_snapshot_digest|QualityScorecard|visible_layer_mask|capture_frame_digest"
 ```

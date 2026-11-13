@@ -490,7 +490,7 @@ success: Well done! Background imports stream progress over `mpsc::channel`, upd
 :::verify id="verify-0021" title="Lab 3: Background Worker `mpsc` Channel & Progress UI Mutation Gate (`0021`)" badge="cargo test --workspace + cargo mutants" tier="Tier 2 + Tier 6 (Headless UI)" caught="269 / 269 (100%)" missed="0 Missed"
 Run the workspace test suite and mutate the background import worker, progress fraction math, non-blocking `try_recv()` polling, and `Panel::right` controls:
 
-```bash caption="Run workspace tests and cargo-mutants on 0020 async import functions"
+```bash caption="Run workspace tests and cargo-mutants on 0021 async import functions"
 cargo test --manifest-path ./apps/0021-non-blocking-file-import-and-progress-ui/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0021-non-blocking-file-import-and-progress-ui/Cargo.toml --workspace --in-place -F "progress_fraction|ImportJobState|apply_import_message|spawn_background_session_import|start_async_import|cancel_async_import|poll_async_import"
 ```

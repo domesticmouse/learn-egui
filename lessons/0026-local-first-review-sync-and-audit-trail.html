@@ -857,7 +857,7 @@ pub async fn sync_with_remote_replica(
   </div>
   <p>Run the complete workspace test suite (including <code>turso_transactions_audit_chain_and_replica_sync_preserve_invariants</code>) and mutate all transaction, audit-chain, and replica-sync methods:</p>
 <figure>
-  <figcaption>Run atomic SQL transaction, audit chain, and replica sync mutation gate on 0025</figcaption>
+  <figcaption>Run atomic SQL transaction, audit chain, and replica sync mutation gate on 0026</figcaption>
   <pre><code class="language-bash">cargo test --manifest-path ./apps/0026-local-first-review-sync-and-audit-trail/Cargo.toml --workspace
 cargo mutants --manifest-path ./apps/0026-local-first-review-sync-and-audit-trail/Cargo.toml --workspace --in-place -F "compute_audit_entry_hash|verify_audit_chain|execute_atomic_signoff_batch|sync_with_remote_replica|replica_status_badge|commit_verified_signoff_batch|trigger_replica_sync"</code></pre>
 </figure>
